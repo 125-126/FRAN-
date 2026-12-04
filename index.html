@@ -643,6 +643,41 @@ tr.cliente-abono-periodo:hover td{
     transition:none !important;
   }
 }
+
+
+   
+/* =========================================
+   ENLACE WHATSAPP
+========================================= */
+
+.whatsapp-link{
+  display:inline-block;
+  color:#128c4a;
+  font-weight:bold;
+  text-decoration:none;
+  cursor:pointer;
+  border-bottom:1px dashed #128c4a;
+  overflow-wrap:anywhere;
+  transition:color .2s;
+}
+
+.whatsapp-link:hover{
+  color:#075e35;
+  text-decoration:underline;
+}
+
+.whatsapp-link::before{
+  content:"";
+}
+
+@media(max-width:600px){
+  .whatsapp-link{
+    font-size:9px;
+  }
+}
+
+
+   
 </style>
 
 </head>
@@ -1069,7 +1104,22 @@ return `
         <td>${escapar(c.fechaTexto)}</td>
         <td>${tarjetaHTML}</td>
         <td><strong>${escapar(c.nombre)}</strong></td>
-        <td>${escapar(c.telefono)}</td>
+        <
+<td>
+  ${
+    c.telefono && c.telefono.trim()
+    ? `
+      <a href="#"
+         class="whatsapp-link"
+         onclick="abrirWhatsApp('${escapar(c.telefono)}'); return false;"
+         title="Enviar saludo por WhatsApp">
+        ${escapar(c.telefono)}
+      </a>
+    `
+    : '<span style="color:#94a3b8">Sin teléfono</span>'
+  }
+</td>
+
         <td class="money">
           ${c.saldo.toLocaleString("en-US", {
             style:"currency",
@@ -1153,6 +1203,48 @@ document.getElementById("hasta").addEventListener("change", filtrar);
 
 mostrarTodos();
 
+
+   
+// ==========================================
+// WHATSAPP - COMERCIAL AMAYA
+// ==========================================
+
+function abrirWhatsApp(telefono){
+
+  // Limpiar el número: quitar guiones, espacios y símbolos
+  let numero = String(telefono || "").replace(/\D/g, "");
+
+  if(!numero){
+    alert("Este cliente no tiene un número de teléfono registrado.");
+    return;
+  }
+
+  // Números salvadoreños: agregar código de país 503
+  if(numero.length === 8){
+    numero = "503" + numero;
+  }
+
+  // Validar número internacional
+  if(!/^503\d{8}$/.test(numero)){
+    alert("El número no parece ser un teléfono salvadoreño válido.");
+    return;
+  }
+
+  // Mensaje de saludo
+  const mensaje =
+    "¡Buen día! 😊 Reciba un cordial saludo de Comercial Amaya.";
+
+  // Crear enlace de WhatsApp
+  const url =
+    "https://wa.me/" + numero +
+    "?text=" + encodeURIComponent(mensaje);
+
+  // Abrir WhatsApp
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
+
+   
 </script>
 </body>
 </html>
