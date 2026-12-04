@@ -33,6 +33,16 @@ th{position:sticky;top:0;background:#173b68;color:white;padding:13px 11px;font-s
 td{padding:11px;font-size:13px;border-bottom:1px solid #e8edf4}
 tbody tr:nth-child(even){background:#f8fafc}
 tbody tr:hover{background:#eaf2ff}
+ /* CLIENTES CON FECHA DENTRO DEL PERIODO */
+tr.cliente-abono-periodo td{
+  background:#fecaca !important;
+  color:#991b1b;
+  font-weight:bold;
+}
+
+tr.cliente-abono-periodo:hover td{
+  background:#fca5a5 !important;
+}
 .money{text-align:right;font-weight:bold}
 .empty{text-align:center;padding:25px;color:#64748b}
 .note{font-size:12px;color:#64748b;line-height:1.5}
@@ -342,6 +352,22 @@ function escapar(valor){
   })[c]);
 }
 
+
+ // ==========================================
+// PERIODO PARA MARCAR CLIENTES EN ROJO
+// ==========================================
+
+const FECHA_INICIO_ROJO = new Date(2020, 0, 1);
+const FECHA_FIN_ROJO = new Date(2025, 11, 31);
+
+function tieneAbonoEnPeriodo(fecha){
+  if(!fecha) return false;
+
+  return fecha >= FECHA_INICIO_ROJO &&
+         fecha <= FECHA_FIN_ROJO;
+}
+
+ 
 // ==========================================
 // CARGAR CLIENTES
 // ==========================================
@@ -450,8 +476,12 @@ function dibujarTabla(){
       <span class="sistema">(${escapar(c.sistema)})</span>
     `;
 
-    return `
-      <tr>
+ const claseRoja = tieneAbonoEnPeriodo(c.fecha)
+  ? "cliente-abono-periodo"
+  : "";
+
+return `
+      <tr class="${claseRoja}">
         <td>${escapar(c.fechaTexto)}</td>
         <td>${tarjetaHTML}</td>
         <td><strong>${escapar(c.nombre)}</strong></td>
