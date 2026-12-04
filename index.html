@@ -6,34 +6,179 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Control de clientes</title>
 
-<style>
+ <style>
+
 *{box-sizing:border-box}
-body{margin:0;padding:22px;background:#f1f4f9;font-family:Arial,sans-serif;color:#1e293b}
-.container{max-width:1500px;margin:auto}
-.header{background:#173b68;color:white;padding:25px;border-radius:14px;margin-bottom:20px}
-.header h1{margin:0 0 8px;font-size:25px}
-.header p{margin:0;color:#dbeafe}
-.panel{background:white;border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 3px 12px #17203312}
-h2{font-size:18px;margin:0 0 17px}
-.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-label{display:block;font-size:12px;font-weight:bold;margin-bottom:6px;color:#64748b}
-input{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:7px;font-size:14px;background:white}
-button{border:0;padding:11px 17px;border-radius:7px;background:#1760bd;color:white;font-weight:bold;cursor:pointer}
-button:hover{opacity:.85}
+
+body{
+  margin:0;
+  padding:14px;
+  background:#f1f4f9;
+  font-family:Arial,sans-serif;
+  color:#1e293b;
+}
+
+.container{
+  max-width:1500px;
+  margin:auto;
+}
+
+/* ENCABEZADO */
+.header{
+  background:#173b68;
+  color:white;
+  padding:17px 20px;
+  border-radius:12px;
+  margin-bottom:12px;
+}
+
+.header h1{
+  margin:0 0 5px;
+  font-size:21px;
+}
+
+.header p{
+  margin:0;
+  color:#dbeafe;
+  font-size:13px;
+}
+
+/* PANELES */
+.panel{
+  background:white;
+  border-radius:10px;
+  padding:14px;
+  margin-bottom:12px;
+  box-shadow:0 2px 8px #17203312;
+}
+
+h2{
+  font-size:15px;
+  margin:0 0 12px;
+}
+
+/* FILTROS */
+.filters{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:9px;
+}
+
+label{
+  display:block;
+  font-size:10px;
+  font-weight:bold;
+  margin-bottom:4px;
+  color:#64748b;
+}
+
+input{
+  width:100%;
+  min-width:0;
+  padding:8px;
+  border:1px solid #cbd5e1;
+  border-radius:6px;
+  font-size:12px;
+  background:white;
+}
+
+/* BOTONES */
+button{
+  border:0;
+  padding:9px 12px;
+  border-radius:6px;
+  background:#1760bd;
+  color:white;
+  font-size:11px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  opacity:.85;
+}
+
 .btn-gray{background:#64748b}
 .btn-green{background:#15803d}
-.buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
-.stat{background:#f1f5f9;padding:17px;border-radius:9px;border-left:4px solid #1760bd}
-.stat span{font-size:12px;color:#64748b}
-.stat strong{display:block;font-size:25px;margin-top:7px}
-.table-wrap{overflow:auto;max-height:650px;border:1px solid #e2e8f0;border-radius:8px}
-table{width:100%;border-collapse:collapse;white-space:nowrap;background:white}
-th{position:sticky;top:0;background:#173b68;color:white;padding:13px 11px;font-size:12px;text-align:left;z-index:2}
-td{padding:11px;font-size:13px;border-bottom:1px solid #e8edf4}
-tbody tr:nth-child(even){background:#f8fafc}
-tbody tr:hover{background:#eaf2ff}
- /* CLIENTES CON FECHA DENTRO DEL PERIODO */
+
+.buttons{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin-top:11px;
+}
+
+/* KPIs */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:9px;
+}
+
+.stat{
+  min-width:0;
+  background:#f1f5f9;
+  padding:10px 12px;
+  border-radius:8px;
+  border-left:3px solid #1760bd;
+}
+
+.stat span{
+  display:block;
+  font-size:10px;
+  color:#64748b;
+}
+
+.stat strong{
+  display:block;
+  font-size:19px;
+  margin-top:5px;
+  overflow-wrap:anywhere;
+}
+
+/* TABLA */
+.table-wrap{
+  overflow:auto;
+  max-height:650px;
+  border:1px solid #e2e8f0;
+  border-radius:7px;
+  -webkit-overflow-scrolling:touch;
+}
+
+table{
+  width:100%;
+  min-width:620px;
+  border-collapse:collapse;
+  white-space:nowrap;
+  background:white;
+}
+
+th{
+  position:sticky;
+  top:0;
+  background:#173b68;
+  color:white;
+  padding:10px 9px;
+  font-size:11px;
+  text-align:left;
+  z-index:2;
+}
+
+td{
+  padding:9px;
+  font-size:12px;
+  border-bottom:1px solid #e8edf4;
+}
+
+tbody tr:nth-child(even){
+  background:#f8fafc;
+}
+
+tbody tr:hover{
+  background:#eaf2ff;
+}
+
+/* CLIENTES MARCADOS EN ROJO */
 tr.cliente-abono-periodo td{
   background:#fecaca !important;
   color:#991b1b;
@@ -43,27 +188,196 @@ tr.cliente-abono-periodo td{
 tr.cliente-abono-periodo:hover td{
   background:#fca5a5 !important;
 }
-.money{text-align:right;font-weight:bold}
-.empty{text-align:center;padding:25px;color:#64748b}
-.note{font-size:12px;color:#64748b;line-height:1.5}
-.tarjeta-link{color:#1760bd;font-weight:bold;text-decoration:underline;cursor:pointer}
-.tarjeta-link:hover{color:#0f3970}
-.sistema{font-size:10px;color:#64748b;margin-left:4px}
-@media(max-width:600px){
- body{padding:10px}
- .header{padding:18px}
- .panel{padding:13px}
+
+.money{
+  text-align:right;
+  font-weight:bold;
 }
-</style>
+
+.empty{
+  text-align:center;
+  padding:25px;
+  color:#64748b;
+}
+
+.note{
+  font-size:11px;
+  color:#64748b;
+  line-height:1.4;
+}
+
+.tarjeta-link{
+  color:#1760bd;
+  font-weight:bold;
+  text-decoration:underline;
+  cursor:pointer;
+}
+
+.tarjeta-link:hover{
+  color:#0f3970;
+}
+
+.sistema{
+  font-size:10px;
+  color:#64748b;
+  margin-left:4px;
+}
+
+/* TABLET */
+@media(max-width:900px){
+  body{padding:10px}
+
+  .header{
+    padding:14px 16px;
+  }
+
+  .panel{
+    padding:11px;
+  }
+
+  .stat{
+    padding:9px;
+  }
+
+  .stat strong{
+    font-size:17px;
+  }
+}
+
+/* CELULAR */
+@media(max-width:600px){
+  body{
+    padding:7px;
+  }
+
+  .header{
+    padding:13px;
+    margin-bottom:9px;
+  }
+
+  .header h1{
+    font-size:17px;
+  }
+
+  .header p{
+    font-size:11px;
+  }
+
+  .panel{
+    padding:10px;
+    margin-bottom:9px;
+    border-radius:8px;
+  }
+
+  h2{
+    font-size:13px;
+    margin-bottom:9px;
+  }
+
+  /* Filtros en dos columnas */
+  .filters{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+
+  .filters > div:last-child{
+    grid-column:1 / -1;
+  }
+
+  label{
+    font-size:9px;
+  }
+
+  input{
+    padding:8px 6px;
+    font-size:12px;
+  }
+
+  .buttons{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:6px;
+    margin-top:9px;
+  }
+
+  .buttons button{
+    padding:9px 5px;
+    font-size:10px;
+  }
+
+  .buttons button:last-child{
+    grid-column:1 / -1;
+  }
+
+  /* KPIs compactos */
+  .stats{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:5px;
+  }
+
+  .stat{
+    padding:8px 5px;
+    border-left-width:2px;
+  }
+
+  .stat span{
+    font-size:8px;
+    line-height:1.2;
+  }
+
+  .stat strong{
+    font-size:14px;
+    margin-top:5px;
+  }
+
+  .note{
+    font-size:10px;
+  }
+
+  th{
+    padding:9px 7px;
+    font-size:10px;
+  }
+
+  td{
+    padding:8px 7px;
+    font-size:11px;
+  }
+}
+
+/* CELULARES MUY PEQUEÑOS */
+@media(max-width:360px){
+  .stats{
+    gap:4px;
+  }
+
+  .stat{
+    padding:7px 4px;
+  }
+
+  .stat span{
+    font-size:7px;
+  }
+
+  .stat strong{
+    font-size:12px;
+  }
+
+  .buttons button{
+    font-size:9px;
+  }
+}
+
+ </style>
 </head>
 
 <body>
 <div class="container">
 
-  <div class="header">
-    <h1>CONTROL DE CLIENTES</h1>
-    <p>Consulta de clientes por período de fechas</p>
-  </div>
+<div class="header">
+  <h1>CONTROL DE CLIENTES</h1>
+  <p>ZONA TAZUMAL 2</p>
+</div>
 
   <div class="panel">
     <h2>Filtros de búsqueda</h2>
@@ -134,13 +448,7 @@ tr.cliente-abono-periodo:hover td{
     </div>
   </div>
 
-  <div class="panel">
-    <p class="note">
-      IMPORTANTE: El filtro utiliza la columna FECHA de los registros.
-      Si esta fecha corresponde a la venta o contrato y no al último abono,
-      no representa necesariamente la fecha del último pago.
-    </p>
-  </div>
+
 </div>
 
 <script>
